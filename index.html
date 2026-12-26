@@ -40,7 +40,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Header / Navbar */
     header {
       position: sticky;
       top: 0;
@@ -97,7 +96,6 @@
       color: var(--text-primary);
     }
 
-    /* Hero Section */
     .hero {
       max-width: 1100px;
       margin: 0 auto;
@@ -162,3 +160,498 @@
       border: 1px solid rgba(217, 155, 38, 0.35);
       border-radius: 8px;
       font-size: 0.86rem;
+      color: #d8c8a2;
+      text-align: left;
+      line-height: 1.5;
+    }
+
+    .hero-smartscreen strong {
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.6rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #e5a935 0%, #c88b1a 100%);
+      color: #0c0d10;
+      box-shadow: 0 4px 16px rgba(217, 155, 38, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(180deg, #f0b643 0%, #d99b26 100%);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-panel);
+      color: var(--text-primary);
+      border: 1px solid var(--border-highlight);
+    }
+
+    .btn-secondary:hover {
+      background: #20242c;
+      border-color: #4f5769;
+    }
+
+    .btn-sm {
+      padding: 0.55rem 1rem;
+      font-size: 0.85rem;
+      width: 100%;
+    }
+
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    .plugin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .plugin-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-metal);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .plugin-card:hover {
+      border-color: var(--border-highlight);
+      transform: translateY(-3px);
+    }
+
+    .plugin-card.featured {
+      border-color: rgba(217, 155, 38, 0.45);
+    }
+
+    .plugin-thumb {
+      width: 100%;
+      height: 190px;
+      background: linear-gradient(135deg, #101216 0%, #1d212a 100%);
+      border-bottom: 1px solid var(--border-metal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .plugin-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .plugin-body {
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .plugin-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .plugin-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .plugin-card p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 1.25rem;
+      flex-grow: 1;
+    }
+
+    .plugin-footer {
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .info-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-metal);
+      border-radius: 10px;
+      padding: 1.75rem;
+    }
+
+    .info-box h3 {
+      font-size: 1.15rem;
+      margin-bottom: 1rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .info-list {
+      list-style: none;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .info-list li {
+      padding: 0.45rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .info-list li:last-child {
+      border-bottom: none;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      background: #0c0d10;
+      color: var(--accent);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85em;
+      border: 1px solid var(--border-metal);
+    }
+
+    .steps {
+      counter-reset: step;
+      list-style: none;
+    }
+
+    .steps li {
+      position: relative;
+      padding-left: 2rem;
+      margin-bottom: 0.85rem;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .steps li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0.1rem;
+      width: 1.35rem;
+      height: 1.35rem;
+      background: #232833;
+      border: 1px solid var(--border-highlight);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .smartscreen-note {
+      margin-top: 1.25rem;
+      padding: 0.85rem 1rem;
+      background: rgba(217, 155, 38, 0.08);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      font-size: 0.85rem;
+      color: #d8c8a2;
+      line-height: 1.5;
+    }
+
+    .smartscreen-note strong {
+      color: var(--accent);
+    }
+
+    footer {
+      border-top: 1px solid var(--border-metal);
+      background: #090a0c;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+
+    footer strong {
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 720px) {
+      nav {
+        display: none;
+      }
+      .hero {
+        padding: 3.5rem 1.25rem 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <span class="brand-led"></span>
+        Asaro Audio
+      </a>
+      <nav>
+        <a href="#plugins">Plugin Suite</a>
+        <a href="#requisiti">Requisiti</a>
+        <a href="#installazione">Installazione</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="badge">
+      <span class="badge-dot"></span>
+      WINDOWS VST3 • 64-BIT FLOATING POINT DSP
+    </div>
+    <h1>Precisione analogica.<br><span>Architettura geometrica.</span></h1>
+    <p>
+      La suite di 8 processori audio VST3 per Windows progettata per garantire trasparenza, coerenza di fase e musicalità su mix e mastering.
+    </p>
+    <div class="hero-actions">
+      <a href="https://github.com/RiccardoAsaro/asaro-audio-releases/releases/download/v1.0.0/Asaro.Audio.Plugin.VST3.zip" class="btn btn-primary">
+        ⬇ Scarica Suite Completa (Windows)
+      </a>
+      <a href="#plugins" class="btn btn-secondary">
+        Esplora gli 8 Plugin
+      </a>
+    </div>
+    <div class="hero-smartscreen">
+      <strong>Nota per gli utenti Windows (SmartScreen):</strong> I plugin VST3 sono rilasciati gratuitamente e non dispongono ancora di un certificato di firma digitale Microsoft (Code Signing). Se al download o all'apertura Windows mostra un avviso di sicurezza (<em>"PC protetto da Windows"</em> o <em>"File non scaricato comunemente"</em>), clicca su <strong>"Mantieni" / "Ulteriori informazioni"</strong> e poi su <strong>"Esegui comunque"</strong>. I file sono compilati nativamente in C++/JUCE e ospitati su GitHub Releases.
+    </div>
+  </section>
+
+  <section id="plugins" class="section">
+    <div class="section-header">
+      <h2>La Suite Asaro Audio</h2>
+      <p>Ogni processore è compilato nativamente in C++ / JUCE per la massima stabilità su Windows 10 e 11.</p>
+    </div>
+
+    <div class="plugin-grid">
+      <article class="plugin-card featured">
+        <div class="plugin-thumb">
+          [ UI: ASARO 30157 MASTERING ]
+        </div>
+        <div class="plugin-body">
+          <div class="plugin-meta">
+            <span>Mastering Chain</span>
+            <span>v1.0.0 • VST3</span>
+          </div>
+          <h3>Asaro 30157 Geometric Mastering</h3>
+          <p>Processore di mastering a routing multi-stadio con dinamica geometrica 30/15/7 e SSL Auto, curve EQ Pultec/1073, saturazione selezionabile e limiter/ISP.</p>
+          <div class="plugin-footer">
+            <a href="https://github.com/RiccardoAsaro/asaro-audio-releases/releases/download/v1.0.0/Asaro.Audio.Plugin.VST3.zip" class="btn btn-primary btn-sm">Download Suite VST3</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="plugin-card">
+        <div class="plugin-thumb">
+          [ UI: ASARO ISOPHONIC EQ ]
+        </div>
+        <div class="plugin-body">
+          <div class="plugin-meta">
+            <span>Dynamic EQ</span>
+            <span>v1.0.0 • VST3</span>
+          </div>
+          <h3>Asaro Isophonic EQ</h3>
+          <p>Equalizzatore dinamico modellato sulle curve isofoniche ISO 226 / 83 phon per bilanciare la percezione tonale in modo naturale e coerente.</p>
+          <div class="plugin-footer">
+            <a href="https://github.com/RiccardoAsaro/asaro-audio-releases/releases/download/v1.0.0/Asaro.Audio.Plugin.VST3.zip" class="btn btn-secondary btn-sm">Download Suite VST3</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="plugin-card">
+        <div class="plugin-thumb">
+          [ UI: ASARO GEOMETRIC COMPRESSOR ]
+        </div>
+        <div class="plugin-body">
+          <div class="plugin-meta">
+            <span>Dynamics</span>
+            <span>v1.0.0 • VST3</span>
+          </div>
+          <h3>Asaro Geometric Compressor</h3>
+          <p>Compressore a controllo di inviluppo geometrico progettato per preservare i transienti naturali offrendo punch, colla e densità senza pumping artificiale.</p>
+          <div class="plugin-footer">
+            <a href="https://github.com/RiccardoAsaro/asaro-audio-releases/releases/download/v1.0.0/Asaro.Audio.Plugin.VST3.zip" class="btn btn-secondary btn-sm">Download Suite VST3</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="plugin-card">
+        <div class="plugin-thumb">
+          [ UI: ASARO GEOMETRIC CLIPPER ]
+        </div>
+        <div class="plugin-body">
+          <div class="plugin-meta">
+            <span>Peak Control</span>
+            <span>v1.0.0 • VST3</span>
+          </div>
+          <h3>Asaro Geometric Clipper</h3>
+          <p>Soft/Hard clipper ad alta precisione per gestire i picchi e aumentare il loudness percepito mantenendo pulite le alte frequenze.</p>
+          <div class="plugin-footer">
+            <a href="https://github.com/RiccardoAsaro/asaro-audio-releases/releases/download/v1.0.0/Asaro.Audio.Plugin.VST3.zip" class="btn btn-secondary btn-sm">Download Suite VST3</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="plugin-card">
+        <div class="plugin-thumb">
+          [ UI: ASARO GEOMETRIC SATURATION ]
+        </div>
+        <div class="plugin-body">
+          <div class="plugin-meta">
+            <span>Color & Harmonics</span>
+            <span>v1.0.0 • VST3</span>
+          </div>
+          <h3>Asaro Geometric Saturation</h3>
+          <p>Generatore armonico multifunzione per aggiungere peso, calore e tridimensionalità analogica a singole tracce, bus o mix interi.</p>
+          <div class="plugin-footer">
+            <a href="https://github.com/RiccardoAsaro/asaro-audio-releases/releases/download/v1.0.0/Asaro.Audio.Plugin.VST3.zip" class="btn btn-secondary btn-sm">Download Suite VST3</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="plugin-card">
+        <div class="plugin-thumb">
+          [ UI: ASARO GEOMETRIC DELAY ]
+        </div>
+        <div class="plugin-body">
+          <div class="plugin-meta">
+            <span>Time / Space</span>
+            <span>v1.0.0 • VST3</span>
+          </div>
+          <h3>Asaro Geometric Delay</h3>
+          <p>Delay stereofonico sincronizzabile al tempo del progetto con filtraggio musicale e modulazione morbida per profondità e apertura spaziale.</p>
+          <div class="plugin-footer">
+            <a href="https://github.com/RiccardoAsaro/asaro-audio-releases/releases/download/v1.0.0/Asaro.Audio.Plugin.VST3.zip" class="btn btn-secondary btn-sm">Download Suite VST3</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="plugin-card">
+        <div class="plugin-thumb">
+          [ UI: ASARO HYBRID REVERB ]
+        </div>
+        <div class="plugin-body">
+          <div class="plugin-meta">
+            <span>Ambience</span>
+            <span>v1.0.0 • VST3</span>
+          </div>
+          <h3>Asaro Hybrid Reverb</h3>
+          <p>Riverbero ibrido pensato per collocare voci e strumenti in uno spazio credibile, arioso e definito senza impastare il mix.</p>
+          <div class="plugin-footer">
+            <a href="https://github.com/RiccardoAsaro/asaro-audio-releases/releases/download/v1.0.0/Asaro.Audio.Plugin.VST3.zip" class="btn btn-secondary btn-sm">Download Suite VST3</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="plugin-card">
+        <div class="plugin-thumb">
+          [ UI: ASARO WAH-WAH ]
+        </div>
+        <div class="plugin-body">
+          <div class="plugin-meta">
+            <span>Filter / Modulation</span>
+            <span>v1.0.0 • VST3</span>
+          </div>
+          <h3>Asaro Wah-Wah</h3>
+          <p>Processore wah-wah VST3 ad alta precisione progettato per offrire sweep espressivi, risonanza musicale e risposta dinamica su chitarre, synth e bus.</p>
+          <div class="plugin-footer">
+            <a href="https://github.com/RiccardoAsaro/asaro-audio-releases/releases/download/v1.0.0/Asaro.Audio.Plugin.VST3.zip" class="btn btn-secondary btn-sm">Download Suite VST3</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="requisiti" class="section">
+    <div class="info-grid">
+      <div class="info-box">
+        <h3>⚙ Specifiche Tecniche</h3>
+        <ul class="info-list">
+          <li><strong>Sistema Operativo:</strong> Windows 10 / Windows 11 (64-bit)</li>
+          <li><strong>Formato Plugin:</strong> VST3 (64-bit)</li>
+          <li><strong>Elaborazione Interna:</strong> 64-bit Floating Point DSP</li>
+          <li><strong>DAW Testate:</strong> Steinberg Cubase Pro e host VST3 compatibili</li>
+          <li><strong>Frequenze di campionamento:</strong> 44.1 kHz – 96 kHz</li>
+        </ul>
+      </div>
+
+      <div id="installazione" class="info-box">
+        <h3>📁 Guida all'Installazione</h3>
+        <ol class="steps">
+          <li>Scarica il pacchetto <code>.zip</code> della suite completa.</li>
+          <li>Estrai le cartelle con estensione <code>.vst3</code>.</li>
+          <li>Copiale nel percorso standard di Windows:<br><code>C:\Program Files\Common Files\VST3</code></li>
+          <li>Riavvia la tua DAW ed effettua la scansione dei nuovi plugin VST3.</li>
+        </ol>
+        <div class="smartscreen-note">
+          <strong>Nota Windows SmartScreen (firma digitale assente):</strong> Poiché i plugin non dispongono ancora di un certificato Microsoft Code Signing, Windows o il browser potrebbero mostrare un avviso di sicurezza. Clicca su <em>"Ulteriori informazioni" → "Esegui comunque"</em> (o <em>"Mantieni"</em> nel browser). I file sono sicuri e ospitati direttamente su GitHub Releases.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 <strong>Riccardo Asaro Production©</strong> — Asaro Audio. Tutti i diritti riservati.</p>
+    <p style="margin-top: 0.4rem;">Sviluppo DSP C++/JUCE per Windows VST3.</p>
+  </footer>
+
+</body>
+</html>
