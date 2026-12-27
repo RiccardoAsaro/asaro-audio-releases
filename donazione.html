@@ -132,19 +132,23 @@
 
     .amounts {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: 1fr;
       gap: 0.6rem;
       margin-bottom: 1rem;
     }
 
     .amt-btn {
-      padding: 0.65rem;
+      padding: 0.7rem;
       border-radius: 8px;
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: rgba(255, 255, 255, 0.05);
       color: var(--text-primary);
       font-family: var(--font-mono);
       font-weight: 700;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
     }
 
@@ -232,8 +236,8 @@
   <div class="bg-overlay" aria-hidden="true"></div>
 
   <header>
-    <a href="index.html" class="brand">Asaro Audio</a>
-    <a href="index.html" class="back-link">← Torna alla Suite</a>
+    <a href="./" class="brand">Asaro Audio</a>
+    <a href="./" class="back-link">← Torna alla Suite</a>
   </header>
 
   <div class="layout">
@@ -243,13 +247,11 @@
       <div class="tag">MARY STUDIO RECORDING • PAYPAL</div>
       <h1>Sostieni la ricerca DSP</h1>
       <p>
-        I plugin restano gratuiti e completi. Se vuoi lasciare un contributo libero e occasionale, scegli un importo indicativo e apri la colletta PayPal.
+        I plugin restano gratuiti e completi. Se vuoi lasciare un contributo libero e occasionale, apri la colletta PayPal.
       </p>
 
-      <div class="amounts" role="group" aria-label="Importi suggeriti">
-        <button type="button" class="amt-btn" data-amt="5">5 €</button>
-        <button type="button" class="amt-btn active" data-amt="10">10 €</button>
-        <button type="button" class="amt-btn" data-amt="25">25 €</button>
+      <div class="amounts" role="group" aria-label="Donazioni">
+        <a class="amt-btn active" target="_blank" rel="noopener noreferrer" href="https://www.paypal.com/pool/9vBFlnH9MJ?sr=wccr">Donazioni</a>
       </div>
 
       <a id="paypal-link"
@@ -257,12 +259,12 @@
          target="_blank"
          rel="noopener noreferrer"
          href="https://www.paypal.com/pool/9vBFlnH9MJ?sr=wccr">
-        💛 Apri la colletta PayPal (importo indicativo 10 €)
+        Donazione libera
       </a>
 
       <div class="home-nav">
         <div class="home-caption">Vai alla pagina home</div>
-        <a href="index.html#plugins" class="btn-home">🎛 Pagina iniziale dei plugin</a>
+        <a href="./#plugins" class="btn-home">🎛 Pagina iniziale dei plugin</a>
       </div>
 
       <div class="note">
@@ -274,19 +276,5 @@
   <footer>
     © 2026 Riccardo Asaro Production© — Asaro Audio · ( https://asaroaudio.it/google691accf7efc40d2d.html )
   </footer>
-
-  <script>
-    const buttons = document.querySelectorAll('.amt-btn');
-    const link = document.getElementById('paypal-link');
-
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        buttons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        const amt = btn.dataset.amt;
-        link.textContent = `💛 Apri la colletta PayPal (importo indicativo ${amt} €)`;
-      });
-    });
-  </script>
 </body>
 </html>
