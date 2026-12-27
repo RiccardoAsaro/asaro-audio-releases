@@ -3,223 +3,889 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Supporta la Ricerca — Asaro Audio</title>
+  <meta name="google-site-verification" content="lh_81wpNzuOJW6p4J83FzhcizAmp209OPiH4eZ3zK7E" />
+  <title>Asaro Audio — VST3 Audio Processors for Windows</title>
+  <meta name="description" content="Suite di 8 plugin VST3 64-bit per Windows sviluppati da Riccardo Asaro Production©. Elaborazione DSP di precisione per mastering e mixing.">
   <style>
     :root {
-      --bg-glass: rgba(14, 16, 21, 0.86);
-      --border-metal: rgba(217, 155, 38, 0.42);
+      --bg-main: #0c0d10;
+      --bg-panel: #15171c;
+      --bg-card: #191c22;
+      --border-metal: #2b303a;
+      --border-highlight: #3a404d;
       --text-primary: #eceef2;
-      --text-secondary: #b8c0ce;
+      --text-secondary: #9aa2b1;
       --accent: #d99b26;
+      --accent-hover: #f0b23a;
+      --led-green: #38c172;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', 'Consolas', monospace;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
-      min-height: 100vh;
+      background-color: var(--bg-main);
+      background-image: radial-gradient(circle at 50% 0%, #1d212a 0%, #0c0d10 60%);
       color: var(--text-primary);
       font-family: var(--font-sans);
-      background:
-        linear-gradient(90deg, rgba(9, 10, 13, 0.15) 0%, rgba(9, 10, 13, 0.55) 55%, rgba(9, 10, 13, 0.85) 100%),
-        url('studio-donazione.jpg.jpeg') left center / cover no-repeat fixed;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
     header {
-      padding: 1.05rem 1.5rem;
-      background: rgba(10, 11, 15, 0.82);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(12, 13, 16, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-metal);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
     .brand {
-      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
       text-decoration: none;
+      color: var(--text-primary);
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
+      font-size: 1.05rem;
     }
 
-    .back-link {
-      color: var(--accent);
-      text-decoration: none;
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
+    .brand-led {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
     }
 
-    .layout {
-      flex: 1;
-      max-width: 1240px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 2.5rem 1.5rem;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 2rem;
+    nav {
+      display: flex;
+      gap: 1.5rem;
       align-items: center;
     }
 
-    .rack-spacer {
-      min-height: 360px;
-    }
-
-    .paypal-panel {
-      background: var(--bg-glass);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border-metal);
-      border-radius: 14px;
-      padding: 2rem;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
-    }
-
-    .tag {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--accent);
-      border: 1px solid var(--border-metal);
-      padding: 0.3rem 0.7rem;
-      border-radius: 999px;
-      margin-bottom: 0.9rem;
-    }
-
-    h1 {
-      font-size: clamp(1.55rem, 3vw, 2.1rem);
-      margin-bottom: 0.75rem;
-      line-height: 1.2;
-    }
-
-    p {
+    nav a {
       color: var(--text-secondary);
-      font-size: 0.95rem;
-      line-height: 1.6;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text-primary);
+    }
+
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem 4rem;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #1b1f27;
+      border: 1px solid var(--border-highlight);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--led-green);
+      box-shadow: 0 0 6px var(--led-green);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
       margin-bottom: 1.25rem;
     }
 
-    .amounts {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.6rem;
-      margin-bottom: 1rem;
-    }
-
-    .amt-btn {
-      padding: 0.65rem;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-primary);
-      font-family: var(--font-mono);
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .amt-btn.active {
-      border-color: var(--accent);
-      background: rgba(217, 155, 38, 0.22);
+    .hero h1 span {
       color: var(--accent);
     }
 
-    .btn-paypal {
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      max-width: 680px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-smartscreen {
+      margin: 1.75rem auto 0;
+      max-width: 680px;
+      padding: 0.9rem 1.2rem;
+      background: rgba(217, 155, 38, 0.08);
+      border: 1px solid rgba(217, 155, 38, 0.35);
+      border-radius: 8px;
+      font-size: 0.86rem;
+      color: #d8c8a2;
+      text-align: left;
+      line-height: 1.5;
+    }
+
+    .hero-smartscreen strong {
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.6rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #e5a935 0%, #c88b1a 100%);
+      color: #0c0d10;
+      box-shadow: 0 4px 16px rgba(217, 155, 38, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(180deg, #f0b643 0%, #d99b26 100%);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-panel);
+      color: var(--text-primary);
+      border: 1px solid var(--border-highlight);
+    }
+
+    .btn-secondary:hover {
+      background: #20242c;
+      border-color: #4f5769;
+    }
+
+    .btn-sm {
+      padding: 0.55rem 1rem;
+      font-size: 0.85rem;
+      width: 100%;
+    }
+
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    .plugin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .plugin-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-metal);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    }
+
+    .plugin-card:hover {
+      border-color: rgba(217, 155, 38, 0.55);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(217, 155, 38, 0.15);
+    }
+
+    .plugin-card.featured {
+      border-color: rgba(217, 155, 38, 0.45);
+    }
+
+    .plugin-thumb {
+      width: 100%;
+      height: 220px;
+      background: #0c0d10;
+      border-bottom: 1px solid var(--border-metal);
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 100%;
-      padding: 0.95rem 1.4rem;
-      border-radius: 8px;
-      font-weight: 700;
-      text-decoration: none;
-      color: #0c0d10;
-      background: linear-gradient(180deg, #e5a935 0%, #c88b1a 100%);
-      box-shadow: 0 8px 24px rgba(217, 155, 38, 0.32);
+      overflow: hidden;
+      position: relative;
+      cursor: zoom-in;
     }
 
-    .note {
-      margin-top: 1.1rem;
-      font-size: 0.8rem;
-      color: #9aa2b1;
-      line-height: 1.45;
+    .plugin-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .plugin-thumb:hover img {
+      transform: scale(1.04);
+    }
+
+    .plugin-thumb::after {
+      content: '🔍 Clicca per ingrandire';
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(12, 13, 16, 0.82);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      border: 1px solid rgba(217, 155, 38, 0.35);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+
+    .plugin-thumb:hover::after {
+      opacity: 1;
+    }
+
+    .plugin-body {
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .plugin-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .plugin-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .plugin-card p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 1.25rem;
+      flex-grow: 1;
+    }
+
+    .plugin-footer {
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .info-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-metal);
+      border-radius: 10px;
+      padding: 1.75rem;
+    }
+
+    .info-box h3 {
+      font-size: 1.15rem;
+      margin-bottom: 1rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .info-list {
+      list-style: none;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .info-list li {
+      padding: 0.45rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .info-list li:last-child {
+      border-bottom: none;
+    }
+
+    .contact-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-metal);
+      border-radius: 10px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      transition: border-color 0.25s;
+    }
+
+    .contact-card:hover {
+      border-color: rgba(217, 155, 38, 0.55);
+    }
+
+    .contact-card h3 {
+      font-size: 1.15rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .contact-card p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      flex-grow: 1;
+    }
+
+    .contact-email {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      background: #0c0d10;
+      border: 1px solid var(--border-highlight);
+      border-radius: 6px;
+      padding: 0.7rem 1rem;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .contact-email:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .donation-box {
+      text-align: center;
+      margin-top: 1.75rem;
+      border-color: rgba(217, 155, 38, 0.4);
+    }
+
+    .donation-box h3 {
+      justify-content: center;
+    }
+
+    .donation-box p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      max-width: 640px;
+      margin: 0 auto 1.35rem;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      background: #0c0d10;
+      color: var(--accent);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.85em;
+      border: 1px solid var(--border-metal);
+    }
+
+    .steps {
+      counter-reset: step;
+      list-style: none;
+    }
+
+    .steps li {
+      position: relative;
+      padding-left: 2rem;
+      margin-bottom: 0.85rem;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .steps li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0.1rem;
+      width: 1.35rem;
+      height: 1.35rem;
+      background: #232833;
+      border: 1px solid var(--border-highlight);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .smartscreen-note {
+      margin-top: 1.25rem;
+      padding: 0.85rem 1rem;
+      background: rgba(217, 155, 38, 0.08);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      font-size: 0.85rem;
+      color: #d8c8a2;
+      line-height: 1.5;
+    }
+
+    .smartscreen-note strong {
+      color: var(--accent);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(6, 7, 9, 0.92);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid var(--border-highlight);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+      transform: scale(0.95);
+      transition: transform 0.25s ease;
+    }
+
+    .lightbox.open img {
+      transform: scale(1);
+    }
+
+    .lightbox-caption {
+      margin-top: 1rem;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.5rem;
+      background: rgba(25, 28, 34, 0.9);
+      border: 1px solid var(--border-highlight);
+      color: var(--text-primary);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .lightbox-close:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0c0d10;
     }
 
     footer {
+      border-top: 1px solid var(--border-metal);
+      background: #090a0c;
+      padding: 2.5rem 1.5rem;
       text-align: center;
-      padding: 1.1rem;
-      font-size: 0.82rem;
       color: var(--text-secondary);
-      background: rgba(9, 10, 13, 0.85);
+      font-size: 0.85rem;
     }
 
-    @media (max-width: 900px) {
-      .layout {
-        grid-template-columns: 1fr;
-      }
-      .rack-spacer {
+    footer strong {
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 720px) {
+      nav {
         display: none;
+      }
+      .hero {
+        padding: 3.5rem 1.25rem 2.5rem;
       }
     }
   </style>
 </head>
 <body>
+
   <header>
-    <a href="index.html" class="brand">Asaro Audio</a>
-    <a href="index.html" class="back-link">← Torna alla Suite</a>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <span class="brand-led"></span>
+        Asaro Audio
+      </a>
+      <nav>
+        <a href="#plugins">Plugin Suite</a>
+        <a href="#requisiti">Requisiti</a>
+        <a href="#installazione">Installazione</a>
+        <a href="#contatti">Contatti</a>
+        <a href="donazione.html">Donazioni</a>
+      </nav>
+    </div>
   </header>
 
-  <div class="layout">
-    <div class="rack-spacer" aria-hidden="true"></div>
-
-    <main class="paypal-panel">
-      <div class="tag">MARY STUDIO RECORDING • PAYPAL</div>
-      <h1>Sostieni la ricerca DSP</h1>
-      <p>
-        I plugin restano gratuiti e completi. Se vuoi lasciare un contributo libero e occasionale, scegli un importo o procedi su PayPal.
-      </p>
-
-      <div class="amounts" role="group" aria-label="Importi suggeriti">
-        <button type="button" class="amt-btn" data-amt="5">5 €</button>
-        <button type="button" class="amt-btn active" data-amt="10">10 €</button>
-        <button type="button" class="amt-btn" data-amt="25">25 €</button>
-      </div>
-
-      <a id="paypal-link"
-         class="btn-paypal"
-         target="_blank"
-         rel="noopener noreferrer"
-         href="https://www.paypal.com/donate/?business=riccardoasaro.78%40gmail.com&amp;amount=10&amp;currency_code=EUR&amp;item_name=Supporto+ricerca+plugin+Asaro+Audio">
-        💛 Dona 10 € con PayPal
+  <section class="hero">
+    <div class="badge">
+      <span class="badge-dot"></span>
+      WINDOWS VST3 • 64-BIT FLOATING POINT DSP
+    </div>
+    <h1>Precisione analogica.<br><span>Architettura geometrica.</span></h1>
+    <p>
+      La suite di 8 processori audio VST3 per Windows progettata per garantire trasparenza, coerenza di fase e musicalità su mix e mastering.
+    </p>
+    <div class="hero-actions">
+      <a href="https://github.com/RiccardoAsaro/asaro-audio-releases/releases/download/v1.0.0/Asaro.Suite.8.Plugin.vst3.zip" class="btn btn-primary">
+        ⬇ Scarica Suite Completa (8 Plugin)
       </a>
+      <a href="#plugins" class="btn btn-secondary">
+        Esplora i Singoli Plugin
+      </a>
+      <a href="donazione.html" class="btn btn-secondary">
+        💛 Supporta la Ricerca
+      </a>
+    </div>
+    <div class="hero-smartscreen">
+      <strong>Nota per gli utenti Windows (SmartScreen):</strong> I plugin VST3 sono rilasciati gratuitamente e non dispongono ancora di un certificato di firma digitale Microsoft (Code Signing). Se al download o all'apertura Windows mostra un avviso di sicurezza (<em>"PC protetto da Windows"</em> o <em>"File non scaricato comunemente"</em>), clicca su <strong>"Mantieni" / "Ulteriori informazioni"</strong> e poi su <strong>"Esegui comunque"</strong>. I file sono compilati nativamente in C++/JUCE e ospitati su GitHub Releases.
+    </div>
+  </section>
 
-      <div class="note">
-        Contributo volontario senza alcuna contropartita. Destinatario: riccardoasaro.78@gmail.com.
+  <section id="plugins" class="section">
+    <div class="section-header">
+      <h2>La Suite Asaro Audio</h2>
+      <p>Ogni processore è compilato nativamente in C++ / JUCE per la massima stabilità su Windows 10 e 11. Clicca su un'immagine per vederla intera.</p>
+    </div>
+
+    <div class="plugin-grid">
+      <article class="plugin-card featured">
+        <div class="plugin-thumb">
+          <img src="30157 Geometric Mastering.jpg" alt="Asaro 30157 Geometric Mastering" loading="lazy" decoding="async">
+        </div>
+        <div class="plugin-body">
+          <div class="plugin-meta">
+            <span>Mastering Chain</span>
+            <span>v1.0.0 • VST3</span>
+          </div>
+          <h3>Asaro 30157 Geometric Mastering</h3>
+          <p>Processore di mastering a routing multi-stadio con dinamica geometrica 30/15/7 e SSL Auto, curve EQ Pultec/1073, saturazione selezionabile e limiter/ISP.</p>
+          <div class="plugin-footer">
+            <a href="https://github.com/RiccardoAsaro/asaro-audio-releases/releases/download/v1.0.0/Asaro.30157.Geometric.Mastering.zip" class="btn btn-primary btn-sm">Download Mastering VST3</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="plugin-card">
+        <div class="plugin-thumb">
+          <img src="Isophonik EQ.jpg" alt="Asaro Isofonik EQ" loading="lazy" decoding="async">
+        </div>
+        <div class="plugin-body">
+          <div class="plugin-meta">
+            <span>Dynamic EQ</span>
+            <span>v1.0.0 • VST3</span>
+          </div>
+          <h3>Asaro Isofonik EQ</h3>
+          <p>Equalizzatore dinamico modellato sulle curve isofoniche ISO 226 / 83 phon per bilanciare la percezione tonale in modo naturale e coerente.</p>
+          <div class="plugin-footer">
+            <a href="https://github.com/RiccardoAsaro/asaro-audio-releases/releases/download/v1.0.0/Asaro.Isofonik.EQ.zip" class="btn btn-secondary btn-sm">Download Isofonik EQ VST3</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="plugin-card">
+        <div class="plugin-thumb">
+          <img src="Geometric Compressor.jpg" alt="Asaro Geometric Compressor" loading="lazy" decoding="async">
+        </div>
+        <div class="plugin-body">
+          <div class="plugin-meta">
+            <span>Dynamics</span>
+            <span>v1.0.0 • VST3</span>
+          </div>
+          <h3>Asaro Geometric Compressor</h3>
+          <p>Compressore a controllo di inviluppo geometrico progettato per preservare i transienti naturali offrendo punch, colla e densità senza pumping artificiale.</p>
+          <div class="plugin-footer">
+            <a href="https://github.com/RiccardoAsaro/asaro-audio-releases/releases/download/v1.0.0/Asaro.Geometric.Compressor.zip" class="btn btn-secondary btn-sm">Download Compressor VST3</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="plugin-card">
+        <div class="plugin-thumb">
+          <img src="Geometric Clipper.jpg" alt="Asaro Geometric Clipper" loading="lazy" decoding="async">
+        </div>
+        <div class="plugin-body">
+          <div class="plugin-meta">
+            <span>Peak Control</span>
+            <span>v1.0.0 • VST3</span>
+          </div>
+          <h3>Asaro Geometric Clipper</h3>
+          <p>Soft/Hard clipper ad alta precisione per gestire i picchi e aumentare il loudness percepito mantenendo pulite le alte frequenze.</p>
+          <div class="plugin-footer">
+            <a href="https://github.com/RiccardoAsaro/asaro-audio-releases/releases/download/v1.0.0/Asaro.Geometric.Clipper.zip" class="btn btn-secondary btn-sm">Download Clipper VST3</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="plugin-card">
+        <div class="plugin-thumb">
+          <img src="Saturazione geometrica.jpg" alt="Asaro Geometric Saturation" loading="lazy" decoding="async">
+        </div>
+        <div class="plugin-body">
+          <div class="plugin-meta">
+            <span>Color & Harmonics</span>
+            <span>v1.0.0 • VST3</span>
+          </div>
+          <h3>Asaro Geometric Saturation</h3>
+          <p>Generatore armonico multifunzione per aggiungere peso, calore e tridimensionalità analogica a singole tracce, bus o mix interi.</p>
+          <div class="plugin-footer">
+            <a href="https://github.com/RiccardoAsaro/asaro-audio-releases/releases/download/v1.0.0/Asaro.Geometric.Saturation.zip" class="btn btn-secondary btn-sm">Download Saturation VST3</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="plugin-card">
+        <div class="plugin-thumb">
+          <img src="Ritardo geometrico.jpeg" alt="Asaro Geometric Delay" loading="lazy" decoding="async">
+        </div>
+        <div class="plugin-body">
+          <div class="plugin-meta">
+            <span>Time / Space</span>
+            <span>v1.0.0 • VST3</span>
+          </div>
+          <h3>Asaro Geometric Delay</h3>
+          <p>Delay stereofonico sincronizzabile al tempo del progetto con filtraggio musicale e modulazione morbida per profondità e apertura spaziale.</p>
+          <div class="plugin-footer">
+            <a href="https://github.com/RiccardoAsaro/asaro-audio-releases/releases/download/v1.0.0/Asaro.Geometric.Delay.zip" class="btn btn-secondary btn-sm">Download Delay VST3</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="plugin-card">
+        <div class="plugin-thumb">
+          <img src="Hybrid Reverb.jpg" alt="Asaro Hybrid Reverb" loading="lazy" decoding="async">
+        </div>
+        <div class="plugin-body">
+          <div class="plugin-meta">
+            <span>Ambience</span>
+            <span>v1.0.0 • VST3</span>
+          </div>
+          <h3>Asaro Hybrid Reverb</h3>
+          <p>Riverbero ibrido pensato per collocare voci e strumenti in uno spazio credibile, arioso e definito senza impastare il mix.</p>
+          <div class="plugin-footer">
+            <a href="https://github.com/RiccardoAsaro/asaro-audio-releases/releases/download/v1.0.0/Asaro.Hybrid.Reverb.zip" class="btn btn-secondary btn-sm">Download Hybrid Reverb VST3</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="plugin-card">
+        <div class="plugin-thumb">
+          <img src="Chitarra Wha Wha.jpeg" alt="Asaro Guitar Wha Wha" loading="lazy" decoding="async">
+        </div>
+        <div class="plugin-body">
+          <div class="plugin-meta">
+            <span>Filter / Modulation</span>
+            <span>v1.0.0 • VST3</span>
+          </div>
+          <h3>Asaro Guitar Wha Wha</h3>
+          <p>Processore wah-wah VST3 ad alta precisione progettato per offrire sweep espressivi, risonanza musicale e risposta dinamica su chitarre, synth e bus.</p>
+          <div class="plugin-footer">
+            <a href="https://github.com/RiccardoAsaro/asaro-audio-releases/releases/download/v1.0.0/Asaro.Guitar.Wha.Wha.zip" class="btn btn-secondary btn-sm">Download Wha Wha VST3</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="requisiti" class="section">
+    <div class="info-grid">
+      <div class="info-box">
+        <h3>⚙ Specifiche Tecniche</h3>
+        <ul class="info-list">
+          <li><strong>Sistema Operativo:</strong> Windows 10 / Windows 11 (64-bit)</li>
+          <li><strong>Formato Plugin:</strong> VST3 (64-bit)</li>
+          <li><strong>Elaborazione Interna:</strong> 64-bit Floating Point DSP</li>
+          <li><strong>DAW Testate:</strong> Steinberg Cubase Pro e host VST3 compatibili</li>
+          <li><strong>Frequenze di campionamento:</strong> 44.1 kHz – 96 kHz</li>
+        </ul>
       </div>
-    </main>
-  </div>
+
+      <div id="installazione" class="info-box">
+        <h3>📁 Come installare i plugin VST3 su Windows</h3>
+        <ol class="steps">
+          <li>Scarica il file <code>.zip</code> del singolo plugin oppure <code>Asaro Suite 8 Plugin.vst3.zip</code> per tutti e 8 insieme.</li>
+          <li>Fai <strong>tasto destro</strong> sul file scaricato → <strong>Estrai tutto...</strong> per ottenere le cartelle con estensione <code>.vst3</code>. <em>Attenzione: copia le intere cartelle <code>.vst3</code>, non i singoli file al loro interno.</em></li>
+          <li>Apri <strong>Esplora File</strong> e vai nel percorso:<br><code>C:\Program Files\Common Files\VST3</code><br><span style="font-size: 0.84em; opacity: 0.85;">(Puoi incollare questo percorso direttamente nella barra degli indirizzi in alto).</span></li>
+          <li>Trascina o incolla le cartelle <code>.vst3</code> dentro <code>VST3</code>. Se Windows chiede l'autorizzazione, clicca su <strong>Continua</strong>.</li>
+          <li>Riavvia la tua DAW (es. Cubase) ed effettua una nuova scansione dei plugin VST3.</li>
+        </ol>
+        <div class="smartscreen-note">
+          <strong>Nota Windows SmartScreen (firma digitale assente):</strong> Poiché i plugin non dispongono ancora di un certificato Microsoft Code Signing, Windows o il browser potrebbero mostrare un avviso di sicurezza. Clicca su <em>"Ulteriori informazioni" → "Esegui comunque"</em> (o <em>"Mantieni"</em> nel browser). I file sono sicuri e ospitati direttamente su GitHub Releases.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contatti" class="section">
+    <div class="section-header">
+      <h2>Contatti</h2>
+      <p>Scegli l'indirizzo più adatto per la tua richiesta.</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="contact-card">
+        <h3>🛠 Assistenza Tecnica</h3>
+        <p>Scrivi a questa email per segnalare eventuali <strong>bug</strong> dei plugin o per <strong>problemi di installazione</strong> su Windows e nella tua DAW.</p>
+        <a href="mailto:assistenza@asaroaudio.it" class="contact-email">assistenza@asaroaudio.it</a>
+      </div>
+
+      <div class="contact-card">
+        <h3>🤝 Fondatore &amp; Collaborazioni</h3>
+        <p>Casella dedicata a <strong>collaborazioni con DAW</strong>, <strong>recensori di plugin</strong>, <strong>giornalisti</strong>, offerte e proposte commerciali.</p>
+        <a href="mailto:riccardoasaro@asaroaudio.it" class="contact-email">riccardoasaro@asaroaudio.it</a>
+      </div>
+    </div>
+
+    <div class="info-box donation-box">
+      <h3>💛 Supporta la Ricerca DSP</h3>
+      <p>
+        Tutti i plugin Asaro Audio sono gratuiti e completi. Se vuoi lasciare un contributo libero e occasionale per sostenere la ricerca e lo sviluppo, apri la pagina donazioni dedicata.
+      </p>
+      <a href="donazione.html" class="btn btn-primary">☕ Vai alla pagina donazioni</a>
+    </div>
+  </section>
 
   <footer>
-    © 2026 Riccardo Asaro Production© — Asaro Audio
+    <p>© 2026 <strong>Riccardo Asaro Production©</strong> — Asaro Audio. Tutti i diritti riservati.</p>
+    <p style="margin-top: 0.4rem;">Sviluppo DSP C++/JUCE per Windows VST3.</p>
   </footer>
 
-  <script>
-    const buttons = document.querySelectorAll('.amt-btn');
-    const link = document.getElementById('paypal-link');
-    const base = 'https://www.paypal.com/donate/?business=riccardoasaro.78%40gmail.com&currency_code=EUR&item_name=Supporto+ricerca+plugin+Asaro+Audio';
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Chiudi">×</button>
+    <img id="lightbox-img" src="" alt="">
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </div>
 
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        buttons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        const amt = btn.dataset.amt;
-        link.href = `${base}&amount=${amt}`;
-        link.textContent = `💛 Dona ${amt} € con PayPal`;
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    document.querySelectorAll('.plugin-thumb img').forEach((img) => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxCaption.textContent = img.alt;
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
       });
     });
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+    });
   </script>
+
 </body>
 </html>
