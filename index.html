@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="lh_81wpNzuOJW6p4J83FzhcizAmp209OPiH4eZ3zK7E" />
   <title>Asaro Audio — VST3 Audio Processors for Windows</title>
   <meta name="description" content="Suite di 8 plugin VST3 64-bit per Windows sviluppati da Riccardo Asaro Production©. Elaborazione DSP di precisione per mastering e mixing.">
   <style>
@@ -381,6 +382,55 @@
       border-bottom: none;
     }
 
+    .contact-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-metal);
+      border-radius: 10px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      transition: border-color 0.25s;
+    }
+
+    .contact-card:hover {
+      border-color: rgba(217, 155, 38, 0.55);
+    }
+
+    .contact-card h3 {
+      font-size: 1.15rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .contact-card p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      flex-grow: 1;
+    }
+
+    .contact-email {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      background: #0c0d10;
+      border: 1px solid var(--border-highlight);
+      border-radius: 6px;
+      padding: 0.7rem 1rem;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .contact-email:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
     code {
       font-family: var(--font-mono);
       background: #0c0d10;
@@ -544,6 +594,7 @@
         <a href="#plugins">Plugin Suite</a>
         <a href="#requisiti">Requisiti</a>
         <a href="#installazione">Installazione</a>
+        <a href="#contatti">Contatti</a>
       </nav>
     </div>
   </header>
@@ -748,6 +799,27 @@
         <div class="smartscreen-note">
           <strong>Nota Windows SmartScreen (firma digitale assente):</strong> Poiché i plugin non dispongono ancora di un certificato Microsoft Code Signing, Windows o il browser potrebbero mostrare un avviso di sicurezza. Clicca su <em>"Ulteriori informazioni" → "Esegui comunque"</em> (o <em>"Mantieni"</em> nel browser). I file sono sicuri e ospitati direttamente su GitHub Releases.
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contatti" class="section">
+    <div class="section-header">
+      <h2>Contatti</h2>
+      <p>Scegli l'indirizzo più adatto per la tua richiesta.</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="contact-card">
+        <h3>🛠 Assistenza Tecnica</h3>
+        <p>Scrivi a questa email per segnalare eventuali <strong>bug</strong> dei plugin o per <strong>problemi di installazione</strong> su Windows e nella tua DAW.</p>
+        <a href="mailto:assistenza@asaroaudio.it" class="contact-email">assistenza@asaroaudio.it</a>
+      </div>
+
+      <div class="contact-card">
+        <h3>🤝 Fondatore &amp; Collaborazioni</h3>
+        <p>Casella dedicata a <strong>collaborazioni con DAW</strong>, <strong>recensori di plugin</strong>, <strong>giornalisti</strong>, offerte e proposte commerciali.</p>
+        <a href="mailto:riccardoasaro@asaroaudio.it" class="contact-email">riccardoasaro@asaroaudio.it</a>
       </div>
     </div>
   </section>
