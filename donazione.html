@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Supporta la Ricerca — Asaro Audio</title>
+  <meta name="description" content="Sostieni la ricerca DSP di Asaro Audio. Verifica Google Search: ( https://asaroaudio.it/google691accf7efc40d2d.html )">
   <style>
     :root {
-      --bg-glass: rgba(14, 16, 21, 0.86);
-      --border-metal: rgba(217, 155, 38, 0.42);
+      --bg-glass: rgba(14, 16, 21, 0.88);
+      --border-metal: rgba(217, 155, 38, 0.48);
       --text-primary: #eceef2;
       --text-secondary: #b8c0ce;
       --accent: #d99b26;
@@ -17,52 +18,92 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
+
     body {
-      min-height: 100vh;
+      position: relative;
       color: var(--text-primary);
       font-family: var(--font-sans);
-      background:
-        linear-gradient(90deg, rgba(9, 10, 13, 0.15) 0%, rgba(9, 10, 13, 0.55) 55%, rgba(9, 10, 13, 0.85) 100%),
-        url('studio-donazione.jpg.jpeg') left center / cover no-repeat fixed;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
+    /* Sfondo fotografico fisso sotto l'intera pagina */
+    .bg-fixed {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: url('studio-donazione.jpg_3.jpeg') center center / cover no-repeat;
+    }
+
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        90deg,
+        rgba(9, 10, 13, 0.14) 0%,
+        rgba(9, 10, 13, 0.50) 52%,
+        rgba(9, 10, 13, 0.86) 100%
+      );
+    }
+
     header {
-      padding: 1.05rem 1.5rem;
-      background: rgba(10, 11, 15, 0.82);
+      padding: 0.95rem 1.5rem;
+      background: rgba(10, 11, 15, 0.84);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-shrink: 0;
     }
 
-    .brand { color: var(--text-primary); text-decoration: none; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-    .back-link { color: var(--accent); text-decoration: none; font-family: var(--font-mono); font-size: 0.85rem; }
+    .brand {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .back-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
 
     .layout {
       flex: 1;
       max-width: 1240px;
       width: 100%;
       margin: 0 auto;
-      padding: 2.5rem 1.5rem;
+      padding: 1.5rem;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       gap: 2rem;
       align-items: center;
+      min-height: 0;
     }
 
-    .rack-spacer { min-height: 360px; }
+    .rack-spacer {
+      height: 100%;
+    }
 
     .paypal-panel {
       background: var(--bg-glass);
       backdrop-filter: blur(14px);
       border: 1px solid var(--border-metal);
       border-radius: 14px;
-      padding: 2rem;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+      padding: 1.85rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      max-height: 100%;
+      overflow-y: auto;
     }
 
     .tag {
@@ -73,13 +114,28 @@
       border: 1px solid var(--border-metal);
       padding: 0.3rem 0.7rem;
       border-radius: 999px;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.8rem;
     }
 
-    h1 { font-size: clamp(1.55rem, 3vw, 2.1rem); margin-bottom: 0.75rem; line-height: 1.2; }
-    p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.25rem; }
+    h1 {
+      font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+      margin-bottom: 0.65rem;
+      line-height: 1.2;
+    }
 
-    .amounts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-bottom: 1rem; }
+    p {
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+      line-height: 1.55;
+      margin-bottom: 1.15rem;
+    }
+
+    .amounts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
 
     .amt-btn {
       padding: 0.65rem;
@@ -92,14 +148,18 @@
       cursor: pointer;
     }
 
-    .amt-btn.active { border-color: var(--accent); background: rgba(217, 155, 38, 0.22); color: var(--accent); }
+    .amt-btn.active {
+      border-color: var(--accent);
+      background: rgba(217, 155, 38, 0.22);
+      color: var(--accent);
+    }
 
     .btn-paypal {
       display: flex;
       align-items: center;
       justify-content: center;
       width: 100%;
-      padding: 0.95rem 1.4rem;
+      padding: 0.9rem 1.3rem;
       border-radius: 8px;
       font-weight: 700;
       text-decoration: none;
@@ -108,36 +168,69 @@
       box-shadow: 0 8px 24px rgba(217, 155, 38, 0.32);
     }
 
-    .home-nav { margin-top: 1.25rem; padding-top: 1.15rem; border-top: 1px solid rgba(255, 255, 255, 0.1); text-align: center; }
-    .home-caption { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.65rem; }
+    .home-nav {
+      margin-top: 1.1rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+    }
+
+    .home-caption {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.55rem;
+    }
 
     .btn-home {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       width: 100%;
-      padding: 0.8rem 1.2rem;
+      padding: 0.75rem 1.15rem;
       border-radius: 8px;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       text-decoration: none;
       color: var(--text-primary);
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.18);
-      transition: border-color 0.2s, background 0.2s;
     }
 
-    .btn-home:hover { border-color: var(--accent); background: rgba(217, 155, 38, 0.14); }
-    .note { margin-top: 1.1rem; font-size: 0.8rem; color: #9aa2b1; line-height: 1.45; }
-    footer { text-align: center; padding: 1.1rem; font-size: 0.82rem; color: var(--text-secondary); background: rgba(9, 10, 13, 0.85); }
+    .note {
+      margin-top: 0.95rem;
+      font-size: 0.78rem;
+      color: #9aa2b1;
+      line-height: 1.4;
+    }
+
+    footer {
+      text-align: center;
+      padding: 0.85rem 1rem;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      background: rgba(9, 10, 13, 0.86);
+      flex-shrink: 0;
+    }
 
     @media (max-width: 900px) {
-      .layout { grid-template-columns: 1fr; }
-      .rack-spacer { display: none; }
+      html, body {
+        height: auto;
+        min-height: 100vh;
+        overflow: auto;
+      }
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .rack-spacer {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="bg-fixed" aria-hidden="true"></div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
   <header>
     <a href="index.html" class="brand">Asaro Audio</a>
     <a href="index.html" class="back-link">← Torna alla Suite</a>
@@ -164,22 +257,22 @@
          target="_blank"
          rel="noopener noreferrer"
          href="https://www.paypal.com/pool/9vBFlnH9MJ?sr=wccr">
-        Apri la colletta PayPal (importo indicativo 10 €)
+        💛 Apri la colletta PayPal (importo indicativo 10 €)
       </a>
 
       <div class="home-nav">
         <div class="home-caption">Vai alla pagina home</div>
-        <a href="index.html#plugins" class="btn-home">Pagina iniziale dei plugin</a>
+        <a href="index.html#plugins" class="btn-home">🎛 Pagina iniziale dei plugin</a>
       </div>
 
       <div class="note">
-        Contributo volontario senza alcuna contropartita. L'importo viene scelto direttamente nella pagina della colletta PayPal. Per info: riccardoasaro@asaroaudio.it.
+        Contributo volontario senza alcuna contropartita. Per info: riccardoasaro@asaroaudio.it · Google Search: ( https://asaroaudio.it/google691accf7efc40d2d.html )
       </div>
     </main>
   </div>
 
   <footer>
-    © 2026 Riccardo Asaro Production© — Asaro Audio
+    © 2026 Riccardo Asaro Production© — Asaro Audio · ( https://asaroaudio.it/google691accf7efc40d2d.html )
   </footer>
 
   <script>
@@ -191,7 +284,7 @@
         buttons.forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         const amt = btn.dataset.amt;
-        link.textContent = `Apri la colletta PayPal (importo indicativo ${amt} €)`;
+        link.textContent = `💛 Apri la colletta PayPal (importo indicativo ${amt} €)`;
       });
     });
   </script>
