@@ -141,6 +141,40 @@
       box-shadow: 0 8px 24px rgba(217, 155, 38, 0.32);
     }
 
+    .home-nav {
+      margin-top: 1.25rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+    }
+
+    .home-caption {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.65rem;
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 0.8rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-home:hover {
+      border-color: var(--accent);
+      background: rgba(217, 155, 38, 0.14);
+    }
+
     .note {
       margin-top: 1.1rem;
       font-size: 0.8rem;
@@ -179,7 +213,7 @@
       <div class="tag">MARY STUDIO RECORDING • PAYPAL</div>
       <h1>Sostieni la ricerca DSP</h1>
       <p>
-        I plugin restano gratuiti e completi. Se vuoi lasciare un contributo libero e occasionale, scegli un importo o procedi su PayPal.
+        I plugin restano gratuiti e completi. Se vuoi lasciare un contributo libero e occasionale, scegli un importo indicativo e apri la colletta PayPal.
       </p>
 
       <div class="amounts" role="group" aria-label="Importi suggeriti">
@@ -192,12 +226,17 @@
          class="btn-paypal"
          target="_blank"
          rel="noopener noreferrer"
-         href="https://www.paypal.com/donate/?business=riccardoasaro.78%40gmail.com&amp;amount=10&amp;currency_code=EUR&amp;item_name=Supporto+ricerca+plugin+Asaro+Audio">
-        💛 Dona 10 € con PayPal
+         href="https://www.paypal.com/pool/9vBFlnH9MJ?sr=wccr">
+        💛 Apri la colletta PayPal (suggerito 10 €)
       </a>
 
+      <div class="home-nav">
+        <div class="home-caption">Vai alla pagina home</div>
+        <a href="index.html#plugins" class="btn-home">🎛 Pagina iniziale dei plugin</a>
+      </div>
+
       <div class="note">
-        Contributo volontario senza alcuna contropartita. Destinatario: riccardoasaro.78@gmail.com.
+        Contributo volontario senza alcuna contropartita. Per info: riccardoasaro@asaroaudio.it.
       </div>
     </main>
   </div>
@@ -209,15 +248,13 @@
   <script>
     const buttons = document.querySelectorAll('.amt-btn');
     const link = document.getElementById('paypal-link');
-    const base = 'https://www.paypal.com/donate/?business=riccardoasaro.78%40gmail.com&currency_code=EUR&item_name=Supporto+ricerca+plugin+Asaro+Audio';
 
     buttons.forEach((btn) => {
       btn.addEventListener('click', () => {
         buttons.forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         const amt = btn.dataset.amt;
-        link.href = `${base}&amount=${amt}`;
-        link.textContent = `💛 Dona ${amt} € con PayPal`;
+        link.textContent = `💛 Apri la colletta PayPal (suggerito ${amt} €)`;
       });
     });
   </script>
